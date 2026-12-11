@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rincón Criollo</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=bedtime,sunny">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="pagina-inicio">
+
+<input type="checkbox" id="tema">
+
+<header id="header">
+
+    <div class="logo-container">
+        <img class="logo" src="./Imagenes/Logo.jpg" alt="Logo de Rincón Criollo">
+    </div>
+
+    <div class="titulo">
+        <h1>Del buen comer Argentino</h1>
+        <p>Recetas, historia y tradición</p>
+    </div>
+
+    <div class="redes-container">
+
+        <div class="redes-iconos">
+            <a class="red red-facebook" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <i class="fa-brands fa-facebook"></i>
+            </a>
+            <a class="red red-youtube" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+            </a>
+            <a class="red red-instagram" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a class="red red-whatsapp" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+        </div>
+
+        <label for="tema" class="tema-boton">
+            <span class="material-symbols-outlined luna">bedtime</span>
+            <span class="material-symbols-outlined sol">sunny</span>
+            <span class="texto-oscuro">Modo oscuro</span>
+            <span class="texto-claro">Modo claro</span>
+        </label>
+
+    </div>
+
+</header>
+
+<nav class="barra-navegacion">
+    <a href="#header">Inicio</a>
+
+    <a href="#ingredientes">Ingredientes</a>
+
+    <a href="#preparacion">Preparación</a>
+
+    <a href="#otras-recetas">Otras recetas</a>
+
+    <a href="contacto.html" target="_blank">Contactarme</a>
+
+    <a href="#video">Referencia</a>
+
+</nav>
+
+<main class="contenido-principal">
+
+    <section class="informacion-tortafritas">
+
+        <h2 class="titulo-seccion titulo-linea">Las Tortafritas</h2>
+
+        <p>
+        Las tortas fritas son una comida tradicional argentina, hechas con harina, agua, sal y grasa, que se fríen hasta quedar doraditas por fuera y tiernas por dentro. Son ideales para acompañar el mate por la mañana o por la tarde, especialmente en los días nublados o con llovizna, cuando se convierten en el mejor compañero de esta bebida tan típica de nuestro país. De antemano digo que nada mejor para un día de lluvia que unas riquísimas tortafritas, al estilo más clásico.
+        </p>
+
+        <p>
+        Son una comida humilde: con ingredientes que casi siempre hay en casa se arma una masa sencilla que, al freírse, se transforma en un clásico de las mesas argentinas.
+        </p>
+
+        <p>
+        Se pueden comer con azúcar por arriba, con dulce de leche o miel, o saladas, tal como salen de la sartén. Y el agujerito del centro no es solo un detalle: ayuda a que se cocinen parejas y no se inflen de más.
+        </p>
+
+        <div class="datos-rapidos">
+            <div class="dato">
+                <span class="dato-titulo">Ingredientes</span>
+                <span class="dato-valor">Solo 5</span>
+            </div>
+            <div class="dato">
+                <span class="dato-titulo">Reposo de la masa</span>
+                <span class="dato-valor">20 minutos</span>
+            </div>
+            <div class="dato">
+                <span class="dato-titulo">Mejor compañero</span>
+                <span class="dato-valor">Un buen mate</span>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="carrusel" aria-label="Fotos de tortafritas">
+
+        <div class="carrusel-ventana">
+            <div class="carrusel-pista">
+
+                <img src="https://i.pinimg.com/736x/d4/71/13/d471133f1b4a19bd4b75db3f6ba92ab7.jpg" alt="Tortafritas 1">
+                <img src="https://i.pinimg.com/1200x/42/f8/ed/42f8eda2890ff453198d316bc27b72af.jpg" alt="Tortafritas 2">
+                <img src="https://i.pinimg.com/736x/95/52/25/955225b79fe309df8f6b7e8b82dd6783.jpg" alt="Tortafritas 3">
+            </div>
+        </div>
+
+        <div class="carrusel-botones">
+            <button type="button" class="anterior" aria-label="Foto anterior">&#8249;</button>
+            <button type="button" class="siguiente" aria-label="Foto siguiente">&#8250;</button>
+        </div>
+
+    </section>
+
+    <section class="ingredientes" id="ingredientes">
+
+        <h3 class="titulo-seccion titulo-linea">Ingredientes clave</h3>
+
+        <ul>
+            <li>500 gramos de harina común</li>
+            <li>3 cucharadas de grasa vacuna o manteca</li>
+            <li>1 cucharadita de sal</li>
+            <li>1 taza de agua tibia</li>
+            <li>Grasa o aceite para freír</li>
+        </ul>
+
+    </section>
+
+    <section class="preparacion" id="preparacion">
+
+        <h3 class="titulo-seccion titulo-linea">Paso a paso de preparación</h3>
+
+        <div class="paso">
+            <div class="paso-texto">
+                <h4>1. Mezclar los ingredientes</h4>
+                <p>
+                Coloca la harina junto con la sal sobre la mesada o bowl, hace un hueco en el centro y vierte allí la grasa derretida.
+                </p>
+                <p class="consejo">
+                Tip: Si usas un bowl, te va a resultar más fácil mezclar los ingredientes sin ensuciar tanto la mesada.
+                </p>
+            </div>
+            <div class="paso-fotos">
+                <img src="https://cdn0.recetasgratis.net/es/posts/2/3/6/tortas_fritas_con_grasa_76632_paso_0_600.webp"
+                alt="Primer paso de preparación">
+            </div>
+        </div>
+
+        <div class="paso">
+            <div class="paso-texto">
+                <h4>2. Preparar la masa</h4>
+                <p>
+                Sumar el agua tibia de a poco mientras vas amasando hasta armar un bollo tierno, taparlo y dejarlo reposar 20 minutos.
+                </p>
+                <p class="consejo">
+                Tip: Si la masa queda muy pegajosa, agrega un poco más de harina y si queda muy seca, un poco más de agua.
+                </p>
+            </div>
+            <div class="paso-fotos">
+                <img src="https://cdn0.recetasgratis.net/es/posts/2/3/6/tortas_fritas_con_grasa_76632_paso_1_600.webp"
+                alt="Preparación de la masa">
+                <img src="https://cdn0.recetasgratis.net/es/posts/2/3/6/tortas_fritas_con_grasa_76632_paso_2_600.webp"
+                alt="Masa de tortafritas">
+            </div>
+        </div>
+
+        <div class="paso">
+            <div class="paso-texto">
+                <h4>3. Estirar y cortar</h4>
+                <p>
+                Estirar la masa, cortarla en círculos o cuadrados y hacerles un agujerito en el medio.
+                </p>
+                <p class="consejo">
+                Tip: Trata de que todas tengan un grosor parecido para que se cocinen de manera pareja.
+                </p>
+            </div>
+            <div class="paso-fotos">
+                <img src="https://cdn0.recetasgratis.net/es/posts/2/3/6/tortas_fritas_con_grasa_76632_paso_3_600.webp"
+                alt="Corte de la masa">
+            </div>
+        </div>
+
+        <div class="paso">
+            <div class="paso-texto">
+                <h4>4. Freír las tortafritas</h4>
+                <p>
+                Calentar bien la grasa o el aceite en una sartén y freír las tortafritas de ambos lados hasta que estén doraditas.
+                </p>
+                <p class="consejo">
+                Tip: No pongas las tortafritas si el aceite está frío, porque pueden absorber demasiado aceite. Ten cuidado con las salpicaduras.
+                </p>
+            </div>
+            <div class="paso-fotos">
+                <img src="https://cdn0.recetasgratis.net/es/posts/2/3/6/tortas_fritas_con_grasa_76632_paso_4_600.webp"
+                alt="Fritura de las tortafritas">
+            </div>
+        </div>
+
+        <div class="paso">
+            <div class="paso-texto">
+                <h4>5. ¡A disfrutar!</h4>
+                <p>
+                Preparar un buen mate y probarlas.
+                </p>
+                <p class="consejo">
+                Tip: Si te gustan dulces, podes agregarles un poco de azúcar por arriba.
+                </p>
+            </div>
+            <div class="paso-fotos">
+                <img src="https://cdn0.recetasgratis.net/es/posts/2/3/6/tortas_fritas_con_grasa_76632_paso_7_600.webp"
+                alt="Tortafritas terminadas">
+            </div>
+        </div>
+
+        <h3 class="titulo-seccion titulo-linea">¡Buen provecho!</h3>
+
+    </section>
+
+    <section class="video-tortafritas" id="video">
+
+        <h3 class="titulo-seccion titulo-linea">Video de referencia</h3>
+
+        <iframe src="https://www.youtube.com/embed/RUXh0LGlysc"
+        title="Video de tortafritas"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+        </iframe>
+
+    </section>
+
+</main>
+
+</section>
+
+<div class="titulo-otras-recetas" id="otras-recetas">
+    <h2 class="titulo-seccion titulo-linea">Otras recetas que puedes probar</h2>
+</div>
+
+<section class="tarjetas">
+<div class="container">
+<div class="row">
+
+    <div class="sm:col-12 md:col-6 lg:col-3">
+        <section class="card">
+            <img src="https://img-global.cpcdn.com/recipes/68cd344e56e866be/640x640sq80/photo.webp" class="card-img-top" alt="Chorizos a la pomarola">
+            <div class="card-body">
+                <h4 class="card-title">Chorizazo a la pomarola</h4>
+                <p class="card-text">Chorizo bien jugoso cocinado en salsa de tomate casera con condimentos que levantan todo el plato, ideal para acompañar con pan fresco o puré.</p>
+                <a href="https://www.paulinacocina.net/chorizo-a-la-pomarola/21727" class="btn-solid theme-primary">ir a la receta</a>
+            </div>
+        </section>
+    </div>
+
+    <div class="sm:col-12 md:col-6 lg:col-3">
+        <section class="card">
+            <img src="https://cdn.blog.paulinacocina.net/wp-content/uploads/2016/05/P1190637-e1464116375552.jpg" class="card-img-top" alt="Locro argentino">
+            <div class="card-body">
+                <h4 class="card-title">Delicia de Locro</h4>
+                <p class="card-text">Guiso espeso y bien rendidor con choclo, porotos, zapallo y carnes que te llena al instante y es un clásico de los días frescos.</p>
+                <a href="https://www.paulinacocina.net/locro-argentino/21726" class="btn-solid theme-primary">ir a la receta</a>
+            </div>
+        </section>
+    </div>
+
+    <div class="sm:col-12 md:col-6 lg:col-3">
+        <section class="card">
+            <img src="https://img-global.cpcdn.com/steps/072178d5751e1dc9/640x640sq80/photo.webp" class="card-img-top" alt="Empanadas criollas">
+            <div class="card-body">
+                <h4 class="card-title">Empanadiñas criollas</h4>
+                <p class="card-text">Masa dorada y crujiente con un relleno sabroso y bien condimentado, perfectas para comer recién salidas del horno o fritas en cualquier juntada.</p>
+                <a href="https://cookpad.com/ar/recetas/4762215" class="btn-solid theme-primary">ir a la receta</a>
+            </div>
+        </section>
+    </div>
+
+    <div class="sm:col-12 md:col-6 lg:col-3">
+        <section class="card">
+            <img src="https://cdn.blog.paulinacocina.net/wp-content/uploads/2020/04/matambre-a-la-pizza-en-horno-1737106171.jpg" class="card-img-top" alt="Matambre a la pizza">
+            <div class="card-body">
+                <h4 class="card-title">Matambre a la pizza mortal</h4>
+                <p class="card-text">Corte de carne tierno cubierto con salsa de tomate, queso derretido y sabores bien intensos que salen al toque para compartir.</p>
+                <a href="https://www.paulinacocina.net/matambre-a-la-pizza/21725" class="btn-solid theme-primary">ir a la receta</a>
+            </div>
+        </section>
+    </div>
+
+</div>
+</div>
+</section>
+
+<footer class="footer">
+
+    <div class="ubicacion">
+
+        <h3>Mi barrio: José C. Paz, Buenos Aires</h3>
+
+        <div class="maps-contenedor">
+
+            <a href="https://www.google.com/maps/search/?api=1&query=José+C.+Paz+Buenos+Aires+Argentina"
+            target="_blank" rel="noopener noreferrer" aria-label="Ver en Google Maps">
+                <svg class="logo-maps" viewBox="0 0 24 24">
+                    <path d="M12 22s8-7.2 8-13a8 8 0 1 0-16 0c0 5.8 8 13 8 13Z"/>
+                    <circle cx="12" cy="9" r="2.7"/>
+                </svg>
+            </a>
+
+            <div class="mapa-hover">
+                <iframe src="https://www.google.com/maps?q=José+C.+Paz+Buenos+Aires+Argentina&output=embed"
+                title="Mapa de José C. Paz"
+                loading="lazy"></iframe>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="redes-footer">
+        <a class="red red-facebook" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <i class="fa-brands fa-facebook"></i>
+        </a>
+        <a class="red red-youtube" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <i class="fa-brands fa-youtube"></i>
+        </a>
+        <a class="red red-instagram" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a class="red red-whatsapp" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <a class="boton-ganador" href="contacto.html">Info del ganador 😎</a>
+    </div>
+
+</footer>
+
+<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+
+<script src="./js/script.js">
+
+</script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rincón Criollo - Contacto</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=bedtime,sunny">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="pagina-inicio">
+
+<!-- Mismo interruptor de tema que usa el index -->
+<input type="checkbox" id="tema">
+
+<header class="header-contacto">
+
+    <!-- Flecha para volver al inicio (cambiá index.html si tu página principal se llama distinto) -->
+    <a class="boton-volver" href="index.html" aria-label="Volver al inicio">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 12H5"/>
+            <path d="M12 19l-7-7 7-7"/>
+        </svg>
+        <span class="boton-volver-texto">Volver al inicio</span>
+    </a>
+
+    <div class="titulo">
+        <h1>¿Te interesa saber de mí? ¡Entonces probá a patearme y sabrás!</h1>
+    </div>
+
+    <label for="tema" class="tema-boton">
+        <span class="material-symbols-outlined luna">bedtime</span>
+        <span class="material-symbols-outlined sol">sunny</span>
+        <span class="texto-oscuro">Modo oscuro</span>
+        <span class="texto-claro">Modo claro</span>
+    </label>
+
+</header>
+
+<main>
+    <section class="juego-contacto">
+        <h2>¡PROBÁ A PATEARME!</h2>
+        <p>Si te atrevés, mirá que te como 😎</p>
+
+        <div class="juego">
+            <div class="cancha">
+                <div class="arco">
+                    <div class="red-arco"></div>
+                    <div class="arquero">
+                    <span class="cara-arquero">😎</span>
+                    <div class="cuerpo-arquero">
+                        <span class="brazo brazo-izquierdo"><span class="guante">🧤</span></span>
+                        <span class="brazo brazo-derecho"><span class="guante">🧤</span></span>
+                        <span class="camiseta-arquero"><span class="escudo-boca">CABJ</span></span>
+                        <span class="pierna pierna-izquierda"></span>
+                        <span class="pierna pierna-derecha"></span>
+                    </div>
+                </div>
+                </div>
+                <div class="pelota">⚽</div>
+            </div>
+
+            <div class="controles">
+                <p>¿Dónde querés patear?</p>
+
+                <input type="radio" name="direccion" id="izq">
+                <label for="izq">Izquierda</label>
+
+                <input type="radio" name="direccion" id="centro" checked>
+                <label for="centro">Centro</label>
+
+                <input type="radio" name="direccion" id="der">
+                <label for="der">Derecha</label>
+
+                <p>Potencia del disparo</p>
+                <input class="potencia" type="range" min="1" max="100" value="50" aria-label="Potencia del disparo">
+
+                <input type="checkbox" id="lanzar">
+                <label for="lanzar" class="boton-patear">¡PATEAR!</label>
+            </div>
+        </div>
+    </section>
+</main>
+
+
+<script>
+    /* Recuerda el modo elegido (claro/oscuro) entre el index y esta página */
+    const interruptorTema = document.getElementById("tema");
+    try {
+        interruptorTema.checked = localStorage.getItem("tema") === "oscuro";
+    } catch (e) {}
+    interruptorTema.addEventListener("change", function () {
+        try {
+            localStorage.setItem("tema", interruptorTema.checked ? "oscuro" : "claro");
+        } catch (e) {}
+    });
+</script>
+
+<script>
+    const botonPenal = document.getElementById("lanzar");
+    const juego = document.querySelector(".juego");
+    const potencia = document.querySelector(".potencia");
+    let avisoPendiente;
+
+    /* Deja el minijuego como al principio: arquero y pelota en su lugar,
+       dirección en "Centro", potencia en 70 y botón listo para patear de nuevo */
+    function reiniciarJuego() {
+        clearTimeout(avisoPendiente);
+        juego.classList.remove(
+            "atajado", "atajado-medio", "gol", "gol-bajo", "potencia-excesiva",
+            "direccion-izq", "direccion-centro", "direccion-der",
+            "arquero-izq", "arquero-centro", "arquero-der"
+        );
+        botonPenal.checked = false;
+        potencia.value = 50;
+        document.getElementById("centro").checked = true;
+    }
+
+    botonPenal.addEventListener("change", function () {
+        if (this.checked) {
+            clearTimeout(avisoPendiente);
+
+            juego.classList.remove(
+                "atajado", "atajado-medio", "gol", "gol-bajo", "potencia-excesiva",
+                "direccion-izq", "direccion-centro", "direccion-der",
+                "arquero-izq", "arquero-centro", "arquero-der"
+            );
+
+            const fuerza = Number(potencia.value);
+            const direccion = document.querySelector('input[name="direccion"]:checked').id;
+            juego.classList.add("direccion-" + direccion);
+
+            const opciones = ["izq", "centro", "der"];
+            const tiroMuyLento = fuerza <= 35;
+
+            /* Si el tiro es muy lento, el arquero va directo al lado donde pateaste */
+            const adivinanza = tiroMuyLento
+                ? direccion
+                : opciones[Math.floor(Math.random() * opciones.length)];
+            juego.classList.add("arquero-" + adivinanza);
+
+            let resultado;
+
+            if (fuerza >= 80) {
+                resultado = "potencia-excesiva";
+            } else if (tiroMuyLento) {
+                resultado = "atajado";          // 35 o menos: siempre lo ataja
+            } else if (direccion === adivinanza) {
+                resultado = "atajado-medio";
+            } else {
+                resultado = "gol";
+            }
+
+            /* El tiro lento tarda más en llegar, así que esperamos más para el aviso */
+            const espera = resultado === "atajado" ? 1800 : 1050;
+
+            juego.classList.add(resultado);
+
+            avisoPendiente = setTimeout(function () {
+                if (resultado === "gol" || resultado === "gol-bajo") {
+                    alert(`¡GOOOOOOL! ⚽
+
+Kevin se lamenta en el vestuario, ha decido retirarse del futbol y dedicarse de nuevo a programar. Pero no te preocupes, todavia podés contactarlo para que te haga una página web o un juego como este.
+
+Creador: Kevin Gonzalez
+
+Redes:
+IG: @kevnx100
+Facebook: Kevin Gonzalez
+WhatsApp: 11 5425 0479
+
+Sobre mí: Posible programador, discípulo del profesor Luis Amarilla, apasionado amante del buen tereré con jugo y de la milanesa con pure.
+
+¡Gracias por pasarte por aqui!`);
+                } else if (resultado === "atajado" || resultado === "atajado-medio") {
+                    alert(`Uhhhhhh, le pegaste como un peluche, facilito papá 😎🧤
+¡Kevin te adivinó el lado y te lo tapó!`);
+                } else {
+                    alert(`¡SE FUE POR ARRIBA! 🚀
+Le diste tanta potencia que la mandaste a la tribuna.`);
+                }
+
+                /* El alert frena el código: esta línea corre recién cuando lo cerrás */
+                reiniciarJuego();
+            }, espera);
+        } else {
+            clearTimeout(avisoPendiente);
+            juego.classList.remove(
+                "atajado", "atajado-medio", "gol", "gol-bajo", "potencia-excesiva",
+                "direccion-izq", "direccion-centro", "direccion-der",
+                "arquero-izq", "arquero-centro", "arquero-der"
+            );
+        }
+    });
+</script>
+
+</body>
+</html>
